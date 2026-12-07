@@ -2,14 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>PhishGuard — Zero-Retention Deep Learning Threat Sandbox</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
     code, pre, textarea, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Prevent iOS/Android auto-zoom on form focus by enforcing >= 16px on small screens */
+    @media (max-width: 768px) {
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+    }
 
     /* Crisp Architectural Obsidian-Slate Canvas with Precision Dot Matrix */
     .soc-canvas {
@@ -55,35 +69,35 @@
 <body class="soc-canvas text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- Top Navigation Header -->
-  <header class="border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-slate-950">
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 text-slate-950 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="font-extrabold text-lg tracking-tight text-white">PhishGuard</span>
-            <span class="text-[11px] font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">PhishGuard</span>
+            <span class="text-[10px] sm:text-[11px] font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full truncate">
               v2.0 • BERT + MHA + CNN-1D + BiGRU-122
             </span>
           </div>
-          <p class="text-xs text-slate-400">Zero-Retention Disposable Email &amp; SMS Threat Analysis Sandbox</p>
+          <p class="text-[11px] sm:text-xs text-slate-400 truncate">Zero-Retention Disposable Email &amp; SMS Sandbox</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
-        <button type="button" onclick="toggleArchModal(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <button type="button" onclick="toggleArchModal(true)" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-[11px] sm:text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Architecture &amp; Privacy Spec</span>
+          <span>Architecture Spec</span>
         </button>
 
         <!-- Active Session Controls -->
-        <div id="sessionBar" class="hidden flex items-center gap-3 pl-3 border-l border-slate-800">
+        <div id="sessionBar" class="hidden flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-slate-800">
           <div class="hidden md:flex items-center gap-4 pr-2 text-xs">
             <div>
               <span class="text-slate-500 block text-[10px] uppercase tracking-wider font-semibold">Operator</span>
@@ -94,50 +108,179 @@
               <span id="navScanCount" class="text-emerald-400 font-bold font-mono text-sm">0</span>
             </div>
           </div>
-          <div class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-center gap-2" title="Disposable session auto-wipes in 30 minutes">
+          <div class="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] sm:text-xs font-mono flex items-center gap-1.5" title="Disposable session auto-wipes in 30 minutes">
             <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span>TTL: <strong id="sandboxTimer">30:00</strong></span>
           </div>
-          <button onclick="destroySandboxSession()" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
-            Destroy Session
+          <button onclick="destroySandboxSession()" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition cursor-pointer">
+            Destroy
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
 
     <!-- Zero-Knowledge Compliance Banner -->
-    <div class="mb-8 p-4 rounded-2xl glass-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)] shrink-0"></span>
-        <span>
+    <div class="mb-6 sm:mb-8 p-3.5 sm:p-4 rounded-2xl glass-panel border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-300">
+      <div class="flex items-start sm:items-center gap-2.5 sm:gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)] shrink-0 mt-1 sm:mt-0"></span>
+        <span class="leading-relaxed">
           <strong class="text-white">Zero-Retention Volatile Execution:</strong> No Gmail/OAuth access requested. Uploaded <code class="text-emerald-300">.eml</code>/<code class="text-emerald-300">.txt</code> files and SMS payloads are parsed in isolated RAM, active HTML/scripts are neutralized, and memory buffers purge immediately.
         </span>
       </div>
-      <div class="flex items-center gap-2 font-mono text-[11px]">
+      <div class="flex flex-wrap items-center gap-2 font-mono text-[10px] sm:text-[11px] shrink-0">
         <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-sky-300">RAM-ONLY</span>
         <span class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-800 text-emerald-300">98.6% BENCHMARK ACC</span>
       </div>
     </div>
 
-    <!-- AUTH VIEW (Split Hero + Operator Access Card) -->
-    <section id="authSection" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2">
+    <!-- AUTH VIEW (Responsive Mobile-First Order: Auth Card First on Mobile, Split on Desktop) -->
+    <section id="authSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-1 sm:py-2">
 
-      <!-- Left: Executive Project Overview -->
-      <div class="lg:col-span-7 space-y-6 pr-0 lg:pr-6">
+      <!-- Auth Card (Shown first on mobile for fast login, right side on desktop) -->
+      <div class="order-1 lg:order-2 lg:col-span-5 glass-panel border border-slate-800 rounded-2xl p-5 sm:p-7">
+        <div class="text-center mb-5">
+          <h3 class="text-lg font-bold text-white">Operator Access Portal</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Human-verified disposable sandbox entry</p>
+        </div>
+
+        <div class="grid grid-cols-3 bg-slate-950 p-1 rounded-xl border border-slate-800 mb-5 gap-1">
+          <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow transition cursor-pointer">
+            Login
+          </button>
+          <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+            Register
+          </button>
+          <button id="tabRecover" onclick="switchAuthTab('recover')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+            Recover
+          </button>
+        </div>
+
+        <div id="authAlert" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed break-words"></div>
+
+        <!-- One-Time Recovery Key Display -->
+        <div id="recoveryKeyBox" class="hidden mb-5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-300">Save Your Offline Recovery Key</span>
+            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 shrink-0">Shown Once</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Since we store zero personal contact details, this key is the <strong>only</strong> way to recover your username or reset your password.
+          </p>
+          <div class="flex items-center justify-between gap-2 bg-slate-950 px-3 py-2.5 rounded-lg border border-slate-800">
+            <code id="generatedKeyText" class="text-xs sm:text-sm font-mono font-bold text-emerald-400 select-all break-all"></code>
+            <button type="button" id="copyKeyBtn" onclick="copyRecoveryKey()" class="px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition cursor-pointer shrink-0">
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
+            <input id="loginUser" type="text" required minlength="3" autocapitalize="none" autocorrect="off" placeholder="Enter your username"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+            <div class="relative">
+              <input id="loginPass" type="password" required minlength="6" placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
+              <button type="button" onclick="togglePasswordVisibility('loginPass', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer py-1 px-1.5">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="puzzleQuestion" class="text-xs font-semibold text-emerald-400">Loading human verification puzzle...</span>
+              <button type="button" onclick="loadPuzzle()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer shrink-0">Refresh</button>
+            </div>
+            <input id="puzzleAnswer" type="number" inputmode="numeric" required placeholder="Enter numeric answer"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-900/30 transition cursor-pointer">
+            Verify Human &amp; Launch Sandbox
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Choose Username (letters, numbers, underscore)</label>
+            <input id="regUser" type="text" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" autocapitalize="none" autocorrect="off" placeholder="e.g. hanmanthu_01"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Choose Password (min 6 characters)</label>
+            <div class="relative">
+              <input id="regPass" type="password" required minlength="6" placeholder="Create strong password"
+                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
+              <button type="button" onclick="togglePasswordVisibility('regPass', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer py-1 px-1.5">
+                Show
+              </button>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Only a salted password hash and scan counter are stored. No email or phone number is ever requested.
+          </p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-900/30 transition cursor-pointer">
+            Create Privacy-First Account
+          </button>
+        </form>
+
+        <!-- Account Recovery Form -->
+        <form id="recoverForm" onsubmit="handleRecover(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Saved Offline Recovery Key</label>
+            <input id="recKeyInput" type="text" required autocapitalize="characters" autocorrect="off" placeholder="PG-XXXX-XXXX-XXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm font-mono uppercase text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">New Password (min 6 characters)</label>
+            <div class="relative">
+              <input id="recNewPass" type="password" required minlength="6" placeholder="Enter new password"
+                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+              <button type="button" onclick="togglePasswordVisibility('recNewPass', this)"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer py-1 px-1.5">
+                Show
+              </button>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="recPuzzleQuestion" class="text-xs font-semibold text-emerald-400">Loading human verification puzzle...</span>
+              <button type="button" onclick="loadPuzzle()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer shrink-0">Refresh</button>
+            </div>
+            <input id="recPuzzleAnswer" type="number" inputmode="numeric" required placeholder="Enter numeric answer"
+              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-base sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
+            Recover Username &amp; Reset Password
+          </button>
+        </form>
+      </div>
+
+      <!-- Executive Project Overview (Left side on desktop, below login on mobile) -->
+      <div class="order-2 lg:order-1 lg:col-span-7 space-y-5 sm:space-y-6 pr-0 lg:pr-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
           <span>Hybrid Deep Learning Phishing &amp; Smishing Defense</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
           Inspect Suspicious Emails &amp; SMS in an <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-sky-400">Ephemeral Zero-Storage Sandbox</span>
         </h2>
         <p class="text-sm text-slate-300 leading-relaxed max-w-2xl">
           PhishGuard combines contextual <strong class="text-white">BERT-base</strong> embeddings with <strong class="text-white">8-Head Multi-Head Self-Attention</strong>, <strong class="text-white">1D Convolutional feature extraction</strong>, and a <strong class="text-white">Bidirectional GRU (122 units)</strong> optimized via Mountain Gazelle Optimization (MGO) to detect social-engineering threats without ever storing user messages.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
           <div class="p-4 rounded-2xl glass-panel border border-slate-800/90 space-y-1.5">
             <div class="text-emerald-400 font-mono text-xs font-bold">01 • ZERO PII</div>
             <div class="text-sm font-bold text-white">No Gmail Access</div>
@@ -155,139 +298,10 @@
           </div>
         </div>
       </div>
-
-      <!-- Right: Auth Card -->
-      <div class="lg:col-span-5 glass-panel border border-slate-800 rounded-2xl p-7">
-        <div class="text-center mb-5">
-          <h3 class="text-lg font-bold text-white">Operator Access Portal</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Human-verified disposable sandbox entry</p>
-        </div>
-
-        <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 mb-5">
-          <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow transition cursor-pointer">
-            Login
-          </button>
-          <button id="tabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-            Create Account
-          </button>
-          <button id="tabRecover" onclick="switchAuthTab('recover')" class="flex-1 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">
-            Recover Account
-          </button>
-        </div>
-
-        <div id="authAlert" class="hidden mb-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
-
-        <!-- One-Time Recovery Key Display -->
-        <div id="recoveryKeyBox" class="hidden mb-5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-300">Save Your Offline Recovery Key</span>
-            <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-200">Shown Once</span>
-          </div>
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            Since we store zero personal contact details, this key is the <strong>only</strong> way to recover your username or reset your password.
-          </p>
-          <div class="flex items-center justify-between gap-2 bg-slate-950 px-3.5 py-2.5 rounded-lg border border-slate-800">
-            <code id="generatedKeyText" class="text-sm font-mono font-bold text-emerald-400 select-all"></code>
-            <button type="button" id="copyKeyBtn" onclick="copyRecoveryKey()" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white transition cursor-pointer">
-              Copy
-            </button>
-          </div>
-        </div>
-
-        <!-- Login Form -->
-        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Username</label>
-            <input id="loginUser" type="text" required minlength="3" placeholder="Enter your username"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
-            <div class="relative">
-              <input id="loginPass" type="password" required minlength="6" placeholder="Enter your password"
-                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
-              <button type="button" onclick="togglePasswordVisibility('loginPass', this)"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer">
-                Show
-              </button>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="puzzleQuestion" class="text-xs font-semibold text-emerald-400">Loading human verification puzzle...</span>
-              <button type="button" onclick="loadPuzzle()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Refresh</button>
-            </div>
-            <input id="puzzleAnswer" type="number" required placeholder="Enter numeric answer"
-              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-900/30 transition cursor-pointer">
-            Verify Human &amp; Launch Sandbox
-          </button>
-        </form>
-
-        <!-- Register Form -->
-        <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Choose Username (letters, numbers, underscore)</label>
-            <input id="regUser" type="text" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9_]+" placeholder="e.g. hanmanthu_01"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Choose Password (min 6 characters)</label>
-            <div class="relative">
-              <input id="regPass" type="password" required minlength="6" placeholder="Create strong password"
-                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-emerald-400 transition" />
-              <button type="button" onclick="togglePasswordVisibility('regPass', this)"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer">
-                Show
-              </button>
-            </div>
-          </div>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            Only a salted password hash and scan counter are stored. No email or phone number is ever requested.
-          </p>
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-900/30 transition cursor-pointer">
-            Create Privacy-First Account
-          </button>
-        </form>
-
-        <!-- Account Recovery Form -->
-        <form id="recoverForm" onsubmit="handleRecover(event)" class="hidden space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Saved Offline Recovery Key</label>
-            <input id="recKeyInput" type="text" required placeholder="PG-XXXX-XXXX-XXXX"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/90 text-sm font-mono uppercase text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">New Password (min 6 characters)</label>
-            <div class="relative">
-              <input id="recNewPass" type="password" required minlength="6" placeholder="Enter new password"
-                class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-950 border border-slate-700/90 text-sm text-white focus:outline-none focus:border-emerald-400" />
-              <button type="button" onclick="togglePasswordVisibility('recNewPass', this)"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-emerald-400 font-semibold cursor-pointer">
-                Show
-              </button>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span id="recPuzzleQuestion" class="text-xs font-semibold text-emerald-400">Loading human verification puzzle...</span>
-              <button type="button" onclick="loadPuzzle()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Refresh</button>
-            </div>
-            <input id="recPuzzleAnswer" type="number" required placeholder="Enter numeric answer"
-              class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer">
-            Recover Username &amp; Reset Password
-          </button>
-        </form>
-      </div>
     </section>
 
     <!-- DISPOSABLE SANDBOX VIEW -->
-    <section id="sandboxSection" class="hidden space-y-6">
+    <section id="sandboxSection" class="hidden space-y-5 sm:space-y-6">
 
       <!-- Live Neural Pipeline Strip -->
       <div class="p-3.5 rounded-2xl glass-panel border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
@@ -307,16 +321,16 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
 
         <!-- Left: Input Inspection Chamber -->
-        <div class="lg:col-span-7 glass-panel border border-slate-800 rounded-2xl p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3.5">
+        <div class="lg:col-span-7 glass-panel border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800/80 pb-3.5">
             <div>
-              <h2 class="text-base font-bold text-white">Disposable Email &amp; SMS Inspection Chamber</h2>
-              <p class="text-[11px] text-slate-400">Minimum 15 words &amp; 60 characters required for semantic sequence classification</p>
+              <h2 class="text-sm sm:text-base font-bold text-white">Disposable Email &amp; SMS Inspection Chamber</h2>
+              <p class="text-[11px] text-slate-400">Minimum 15 words &amp; 60 characters required for semantic classification</p>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="loadDemoSample('phishing')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-semibold text-rose-300 border border-rose-500/30 transition cursor-pointer">
                 Demo: Phishing
               </button>
@@ -334,25 +348,25 @@
 
           <form id="analyzeForm" onsubmit="handleAnalyze(event)" class="space-y-4">
             <!-- Drag & Drop Zone -->
-            <div id="dropZone" class="p-4 rounded-xl border-2 border-dashed border-slate-700/90 bg-slate-950/70 hover:border-emerald-500/60 transition cursor-pointer" onclick="document.getElementById('emailFileInput').click()">
-              <div class="flex items-center justify-between gap-3">
+            <div id="dropZone" class="p-3.5 sm:p-4 rounded-xl border-2 border-dashed border-slate-700/90 bg-slate-950/70 hover:border-emerald-500/60 transition cursor-pointer" onclick="document.getElementById('emailFileInput').click()">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div>
-                  <span class="block text-xs font-semibold text-slate-200">Option A: Drop or Upload Raw Email File (.eml or .txt, max 2 MB)</span>
-                  <span id="selectedFileLabel" class="block text-[11px] text-slate-400 mt-1">Click to browse or drag &amp; drop file here. HTML/scripts are stripped safely in RAM.</span>
+                  <span class="block text-xs font-semibold text-slate-200">Option A: Upload Raw Email File (.eml or .txt, max 2 MB)</span>
+                  <span id="selectedFileLabel" class="block text-[11px] text-slate-400 mt-1">Tap to select file. Active HTML/scripts are stripped safely in RAM.</span>
                 </div>
-                <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-400 text-xs font-semibold shrink-0">Browse File</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-emerald-400 text-xs font-semibold shrink-0 self-start sm:self-center">Browse File</span>
               </div>
               <input id="emailFileInput" type="file" accept=".eml,.txt,text/plain,message/rfc822" class="hidden" onchange="handleFileSelection(this)" />
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
                 <label class="block text-xs font-semibold text-slate-200">Option B: Paste Complete Email or SMS Payload</label>
                 <span id="charWordCounter" class="text-[11px] font-mono text-slate-400">0 / 15 words | 0 / 60 chars</span>
               </div>
-              <textarea id="emailTextInput" rows="8" oninput="updateTextMetrics()"
+              <textarea id="emailTextInput" rows="7" oninput="updateTextMetrics()"
                 placeholder="Paste a complete email or SMS message here (minimum 15 words and 60 characters)...&#10;&#10;Note: Single words, recovery keys, or 1–4 word fragments are blocked to prevent out-of-distribution false positives."
-                class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400 leading-relaxed"></textarea>
+                class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-700 text-base sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400 leading-relaxed"></textarea>
             </div>
 
             <button id="scanBtn" type="submit" class="relative overflow-hidden w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-70 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-900/30 transition cursor-pointer">
@@ -363,8 +377,8 @@
 
         <!-- Right: Threat Intelligence Verdict Panel -->
         <div class="lg:col-span-5 space-y-4">
-          <div id="resultPlaceholder" class="h-full min-h-[410px] glass-panel border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-            <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 mb-4 shadow-inner">
+          <div id="resultPlaceholder" class="h-full min-h-[280px] sm:min-h-[410px] glass-panel border border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 mb-4 shadow-inner">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
@@ -375,13 +389,13 @@
             </p>
           </div>
 
-          <div id="resultCard" class="hidden glass-panel border border-slate-800 rounded-2xl p-6 space-y-5">
-            <div class="flex items-start justify-between gap-3">
+          <div id="resultCard" class="hidden glass-panel border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Classification Verdict</span>
-                <h3 id="verdictLabel" class="text-2xl font-extrabold mt-0.5">—</h3>
+                <h3 id="verdictLabel" class="text-xl sm:text-2xl font-extrabold mt-0.5">—</h3>
               </div>
-              <span id="verdictBadge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+              <span id="verdictBadge" class="px-3 py-1 rounded-full text-xs font-bold shrink-0"></span>
             </div>
 
             <!-- Threat Risk Meter -->
@@ -414,7 +428,7 @@
               </div>
             </div>
 
-            <div id="subjectBox" class="hidden p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs">
+            <div id="subjectBox" class="hidden p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs break-words">
               <span class="text-slate-400">Parsed Subject: </span>
               <span id="subjectText" class="text-slate-200 font-medium"></span>
             </div>
@@ -424,8 +438,8 @@
               <ul id="reasonsList" class="space-y-2 text-xs text-slate-200"></ul>
             </div>
 
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 flex items-center gap-2">
-              <svg class="w-4 h-4 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-300 flex items-start sm:items-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-emerald-400 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span id="privacyNotice">Email payload analyzed in RAM and purged immediately.</span>
@@ -439,10 +453,10 @@
 
   <!-- Architecture & Privacy Spec Modal -->
   <div id="archModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-xl w-full glass-panel border border-slate-700 rounded-2xl p-6 space-y-4 shadow-2xl">
+    <div class="max-w-xl w-full glass-panel border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-white">PhishGuard Technical Architecture &amp; Zero-Retention Spec</h3>
-        <button onclick="toggleArchModal(false)" class="text-slate-400 hover:text-white text-sm font-bold cursor-pointer">✕</button>
+        <h3 class="text-sm sm:text-base font-bold text-white">PhishGuard Technical Architecture &amp; Zero-Retention Spec</h3>
+        <button onclick="toggleArchModal(false)" class="text-slate-400 hover:text-white text-sm font-bold cursor-pointer p-1">✕</button>
       </div>
       <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
         <p><strong class="text-emerald-400">1. Deep Learning Architecture:</strong> Contextual <code class="text-slate-200">bert-base-uncased</code> sequence embeddings (512 × 768) → 8-Head Multi-Head Self-Attention → 1D Convolution (256 filters, kernel=3) → Bidirectional GRU (122 hidden units, MGO-tuned) → Mask-weighted pooling → Binary classifier (<code class="text-slate-200">98.62%</code> held-out benchmark accuracy, trained on <code class="text-slate-200">18,098</code> samples).</p>
@@ -455,7 +469,7 @@
     </div>
   </div>
 
-  <footer class="border-t border-slate-800/70 bg-slate-950/80 py-4 text-center text-[11px] text-slate-500">
+  <footer class="border-t border-slate-800/70 bg-slate-950/80 py-4 px-4 text-center text-[11px] text-slate-500">
     PhishGuard Deep Learning Threat Intelligence • BERT-base + 8-Head MHA + Conv1D + BiGRU-122 • Ephemeral Zero-Storage Runtime
   </footer>
 
@@ -493,7 +507,6 @@ Department of Computer Science`
       document.getElementById("archModal").classList.toggle("hidden", !show);
     }
 
-    // Drag & Drop support for .eml / .txt
     const dropZone = document.getElementById("dropZone");
     dropZone.addEventListener("dragover", (e) => {
       e.preventDefault();
@@ -519,7 +532,7 @@ Department of Computer Science`
         const kb = (f.size / 1024).toFixed(1);
         label.innerHTML = `<span class="text-emerald-400 font-semibold">Selected: ${f.name} (${kb} KB)</span> — Ready for RAM extraction`;
       } else {
-        label.textContent = "Click to browse or drag & drop file here. HTML/scripts are stripped safely in RAM.";
+        label.textContent = "Tap to select file. Active HTML/scripts are stripped safely in RAM.";
       }
     }
 
@@ -549,7 +562,7 @@ Department of Computer Science`
     function showAlert(msg, isError = true) {
       const box = document.getElementById("authAlert");
       box.textContent = msg;
-      box.className = `mb-4 p-3.5 rounded-xl text-xs leading-relaxed ${
+      box.className = `mb-4 p-3.5 rounded-xl text-xs leading-relaxed break-words ${
         isError
           ? "bg-rose-500/15 border border-rose-500/40 text-rose-300"
           : "bg-emerald-500/15 border border-emerald-500/40 text-emerald-300"
@@ -584,7 +597,7 @@ Department of Computer Science`
 
       ["Login", "Register", "Recover"].forEach((name) => {
         const active = tab === name.toLowerCase();
-        document.getElementById("tab" + name).className = `flex-1 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
+        document.getElementById("tab" + name).className = `py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
           active ? "bg-emerald-600 text-white shadow" : "text-slate-400 hover:text-white"
         }`;
       });
@@ -601,7 +614,7 @@ Department of Computer Science`
         document.getElementById("puzzleAnswer").value = "";
         document.getElementById("recPuzzleAnswer").value = "";
       } catch (err) {
-        document.getElementById("puzzleQuestion").textContent = "Server unreachable. Check FastAPI backend.";
+        document.getElementById("puzzleQuestion").textContent = "Server unreachable. Retrying...";
       }
     }
 
@@ -802,10 +815,10 @@ Department of Computer Science`
         const labelEl = document.getElementById("verdictLabel");
         const badgeEl = document.getElementById("verdictBadge");
         labelEl.textContent = data.label;
-        labelEl.className = `text-2xl font-extrabold mt-0.5 ${isPhishing ? "text-rose-400" : "text-emerald-400"}`;
+        labelEl.className = `text-xl sm:text-2xl font-extrabold mt-0.5 ${isPhishing ? "text-rose-400" : "text-emerald-400"}`;
 
         badgeEl.textContent = isPhishing ? "THREAT DETECTED" : "VERIFIED SAFE";
-        badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold ${
+        badgeEl.className = `px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
           isPhishing
             ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
             : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
@@ -843,6 +856,9 @@ Department of Computer Science`
         });
 
         document.getElementById("privacyNotice").textContent = data.privacy_notice;
+        if (window.innerWidth < 1024) {
+          card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
       } finally {
         btn.disabled = false;
         btn.classList.remove("scanning-bar");

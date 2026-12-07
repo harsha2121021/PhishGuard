@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 *.db
 .git/
+cloudflared.exe
+*.ps1

@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 from src.inference import PhishGuardPredictor, extract_safe_text_from_eml
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "phishguard_users.db"
+DB_PATH = Path(os.environ.get("PHISHGUARD_DB_PATH", str(BASE_DIR / "phishguard_users.db")))
 SECRET_KEY = os.environ.get("PHISHGUARD_SECRET", secrets.token_hex(32)).encode("utf-8")
 
 ACTIVE_SESSIONS: dict[str, str] = {}
